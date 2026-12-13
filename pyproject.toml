@@ -44,6 +44,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+tables = ["pandas>=1.5"]
 # Only a .png or .pdf protocol drawing needs it; the .svg needs nothing, and
 # the packaged desktop app excludes matplotlib outright.
 figure = [

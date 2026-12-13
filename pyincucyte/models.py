@@ -757,6 +757,18 @@ class DownloadResult:
     def __repr__(self):
         return f"<DownloadResult {self.summary()}>"
 
+    def to_dataframe(self):
+        """One row per output file, including incomplete files."""
+        import pandas as pd
+        columns = ['path', 'vessel_id', 'well', 'site', 'frames', 'bytes', 'complete']
+        rows = [item.to_dict() for item in self.files]
+        return pd.DataFrame([{key: row.get(key) for key in columns} for row in rows],
+                            columns=columns)
+
+    def to_csv(self, path, *, index=False, **options):
+        """Save the same table as to_dataframe without a synthetic row index."""
+        self.to_dataframe().to_csv(path, index=index, **options)
+
 
 __all__ = [
     "LAYOUTS", "LAYOUT_DESCRIPTIONS", "LAYOUT_LABELS", "LAYOUT_AXES",

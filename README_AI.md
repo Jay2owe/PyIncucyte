@@ -10,6 +10,19 @@ The runner can use a saved login, or an explicit `host` in request parameters. I
 
 Download and watch actions write only the requested output folder, its manifest/index, cache, and resume ledger.
 
+## Save a file list after downloading
+
+Install the table support once with `python -m pip install "PyIncucyte[tables]"`. Continue in the Python session where you downloaded the images with `result = incucyte.fetch(options)`.
+
+```python
+print(result.errors, result.cancelled)
+files = result.to_dataframe()
+print(files[["well", "site", "frames", "complete"]])
+result.to_csv("downloaded_files.csv")
+```
+
+Each row describes a written file. Use `path` to open it and `vessel_id`, `well` and `site` to identify it. Check `complete` before counting frames. A failed download may have no files, so also read the error list. Use `result.to_dict()` for the full metadata.
+
 ## Topics
 
 - `connect-and-discover` — Connect and identify a vessel: Check the instrument, list vessels, and resolve the exact plate before planning.
