@@ -1,5 +1,8 @@
 # PyIncucyte
 
+[Use the app](docs/user-guide/app.md) / [Write Python](docs/user-guide/python.md) / [Run the terminal demo](docs/user-guide/terminal.md)
+
+
 The desktop uses a compact fixed workspace: vessels and actions on the left, with a well map that expands to fill the available space on the right. Well cells stay square, and dense plates shrink to remain visible.
 
 Download images off an Incucyte live-cell imaging system — from a desktop app, a

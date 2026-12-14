@@ -18,7 +18,7 @@ def test_result_export(tmp_path):
 
 def test_offline_tutorial(tmp_path, monkeypatch):
     from pathlib import Path
-    guide = Path(__file__).resolve().parents[1] / "docs/user-guide/README.md"
+    guide = Path(__file__).resolve().parents[1] / "docs/user-guide/python.md"
     text = guide.read_text(encoding="utf8").split("## Practice with synthetic data", 1)[1]
     example = text.split("```python", 1)[1].split("```", 1)[0]
     monkeypatch.chdir(tmp_path)
@@ -34,7 +34,7 @@ def test_offline_tutorial(tmp_path, monkeypatch):
 def test_workflow_guide(tmp_path, monkeypatch):
     from pathlib import Path
 
-    guide = Path(__file__).resolve().parents[1] / 'docs/user-guide/README.md'
+    guide = Path(__file__).resolve().parents[1] / 'docs/user-guide/python.md'
     section = guide.read_text(encoding="utf8").split('## Plan and download selected wells', 1)[1]
     code = section.split("```python", 1)[1].split("```", 1)[0]
     monkeypatch.chdir(tmp_path)

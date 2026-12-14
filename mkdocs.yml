@@ -2,4 +2,13 @@ site_name: PyIncucyte
 docs_dir: docs/user-guide
 site_dir: .build/docs
 nav:
-  - User guide: README.md
+  - Home: README.md
+  - Use the app: app.md
+  - Write Python: python.md
+  - Run terminal commands: terminal.md
+theme: material
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - tables
