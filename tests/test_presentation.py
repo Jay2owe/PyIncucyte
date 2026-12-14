@@ -1,4 +1,5 @@
 """Exercise native controls introduced by the accepted interface redesign."""
+import gc
 from types import SimpleNamespace
 import tkinter as tk
 from tkinter import ttk
@@ -9,8 +10,13 @@ from pyincucyte.gui.presentation import ChannelButtons, FrameSlider, section_for
 @pytest.fixture(scope="module")
 def desktop():
     root=tk.Tk();root.geometry("1000x700")
-    yield root
-    root.destroy()
+    try:
+        yield root
+    finally:
+        root.destroy()
+        # Finalize Tk objects on their owning thread before preview workers run.
+        del root
+        gc.collect()
 
 
 def test_channel_buttons_emit_one_selection_and_rebuild_for_another_field(desktop):
