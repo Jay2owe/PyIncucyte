@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "PyIncucyte"
-version = "0.4.0"
+version = "0.4.1"
 description = "Download Incucyte live-cell imaging TIFFs from Python, a CLI, or a desktop app."
 readme = "README.md"
 license = "BSD-3-Clause"
@@ -50,10 +50,10 @@ tables = ["pandas>=1.5"]
 figure = [
     "matplotlib>=3.7",
 ]
-test = [
+test = ["pandas>=1.5",
     "pytest>=8.0",
 ]
-dev = [
+dev = ["pandas>=1.5",
     "build>=1.2",
     "twine>=5.0",
     "pytest>=8.0",

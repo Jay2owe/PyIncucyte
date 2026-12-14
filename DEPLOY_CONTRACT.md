@@ -5,7 +5,7 @@
 Every release uses one clean source commit and one matching `v<version>` tag.
 The version comes from `pyproject.toml`; the frozen application, installer,
 wheel, and source distribution must carry the same version. The current
-working version is `0.4.0`.
+working version is `0.4.1`.
 
 ## Required release set
 
@@ -69,3 +69,5 @@ python scripts/build_release.py --out C:\PyIncucyte-Releases --allow-dirty
 The candidate command stops before publication.
 
 <!-- deploy-required-channels: ["pypi", "github-windows"] -->
+
+<!-- deploy-doc-surfaces: {"update": ["AGENTS.md", "README.md", "README_AI.md", "mkdocs.yml", "pyincucyte/README_AI.md", "pyincucyte/pyincucyte_context.json", "pyincucyte_context.json", "demo/README.md", "docs/PERFORMANCE.md", "docs/figures/**", "docs/user-guide/**"], "ignore": ["docs/fixed_bugs/**", "SCN_PIPELINE_PLAN.md", "docs/BUILDING.md", "docs/DESKTOP_APP_PLAN.md", "docs/TIMESTACK_PREVIEW_PLAN.md", "docs/ui-audit/**"]} -->
