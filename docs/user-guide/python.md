@@ -16,6 +16,10 @@ print(preview.min(), preview.max())
 
 This synthetic green-channel well contains four bright spots. The 64 by 64 image holds 16-bit intensities. The preview scales these to 0 through 255 for display. Measure the original image and use the preview only for inspection. No microscope, login or download is needed.
 
+![Synthetic preview](preview.png){ width="256" }
+
+[Adjust contrast](practice.md) or [inspect a download result](results.md).
+
 ## Plan and download selected wells
 
 This uses your saved instrument connection. Replace 38 with your vessel number and choose a new output directory. The plan selects the first 72 hours and two channels for 24 wells. Check the file count and estimated space. Uncomment the last two lines to download one stack per well and save the file list. Use result.to_dataframe() to inspect the list in Python.

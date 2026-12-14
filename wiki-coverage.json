@@ -1,0 +1,14 @@
+{
+  "app.md": [],
+  "installation.md": [],
+  "practice.md": [
+    "function",
+    "image"
+  ],
+  "python.md": [
+    "image"
+  ],
+  "README.md": [],
+  "results.md": [],
+  "terminal.md": []
+}

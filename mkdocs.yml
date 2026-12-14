@@ -3,11 +3,15 @@ docs_dir: docs/user-guide
 site_dir: .build/docs
 nav:
   - Home: README.md
-  - Use the app: app.md
-  - Write Python: python.md
-  - Run terminal commands: terminal.md
+  - Installation: installation.md
+  - Practice datasets: practice.md
+  - Using the application: app.md
+  - Using Python: python.md
+  - Objects and results: results.md
+  - Command line: terminal.md
 theme: material
 markdown_extensions:
+  - attr_list
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.superfences
