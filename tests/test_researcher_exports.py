@@ -29,3 +29,25 @@ def test_offline_tutorial(tmp_path, monkeypatch):
     preview = namespace["preview"]
     assert frame.shape == (64, 64) and frame.dtype.name == "uint16"
     assert preview.min() == 0 and preview.max() == 255
+
+
+def test_workflow_guide(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    guide = Path(__file__).resolve().parents[1] / 'docs/user-guide/README.md'
+    section = guide.read_text(encoding="utf8").split('## Plan and download selected wells', 1)[1]
+    code = section.split("```python", 1)[1].split("```", 1)[0]
+    monkeypatch.chdir(tmp_path)
+    ns = {}
+
+    from unittest.mock import MagicMock
+    import pyincucyte
+
+    connect = MagicMock()
+    monkeypatch.setattr(pyincucyte.IncucyteClient, "from_saved", connect)
+    client = connect.return_value.__enter__.return_value
+    exec(code, ns)
+    client.download.assert_not_called()
+    exec(code.replace("    # ", "    "), ns)
+    assert client.download.call_args.args[0] is client.plan.return_value
+    client.download.return_value.to_csv.assert_called_once()

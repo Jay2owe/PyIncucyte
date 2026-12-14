@@ -10,6 +10,24 @@ The runner can use a saved login, or an explicit `host` in request parameters. I
 
 Download and watch actions write only the requested output folder, its manifest/index, cache, and resume ledger.
 
+## Plan and download selected wells
+
+This uses your saved instrument connection. Replace 38 with your vessel number and choose a new output directory. The plan selects the first 72 hours and two channels for 24 wells. Check the file count and estimated space. Uncomment the last two lines to download one stack per well and save the file list. Use result.to_dataframe() to inspect the list in Python.
+
+```python
+import pyincucyte as inc
+
+with inc.IncucyteClient.from_saved() as client:
+    plan = client.plan(
+        vessel=38, output="./run-01", wells="A1-D6",
+        channels="phase,green", layout="time_channel_stack",
+        start_from="first", end_at="+72h",
+    )
+    print(plan.summary())
+    # result = client.download(plan)
+    # result.to_csv("wells.csv")
+```
+
 ## Practice with synthetic data
 
 Preview a well in a Python script or a notebook code cell. This example runs offline and leaves your files unchanged.
