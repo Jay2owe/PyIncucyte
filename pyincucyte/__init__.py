@@ -101,7 +101,18 @@ def watch_once(target=None, *, host=None, username=None, password=None,
             target, options, out=out, flush=flush, **kwargs)
 
 
+def demo_data():
+    """Return a synthetic green-channel well image as 16-bit pixel intensities."""
+    import numpy as np
+    y, x = np.ogrid[:64, :64]
+    signal = np.full((64, 64), 100.0)
+    for cx, cy in [(12, 14), (39, 25), (28, 46), (51, 53)]:
+        signal += 900 * np.exp(-((x - cx)**2 + (y - cy)**2) / 14)
+    return signal.astype(np.uint16)
+
+
 __all__ = [
+    "demo_data",
     "__version__",
     "connect",
     "pull",

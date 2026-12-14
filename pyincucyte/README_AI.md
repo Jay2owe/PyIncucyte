@@ -10,6 +10,22 @@ The runner can use a saved login, or an explicit `host` in request parameters. I
 
 Download and watch actions write only the requested output folder, its manifest/index, cache, and resume ledger.
 
+## Practice with synthetic data
+
+Preview a well in a Python script or a notebook code cell. This example runs offline and leaves your files unchanged.
+
+```python
+import pyincucyte as inc
+from pyincucyte.preview import autoscale
+
+frame = inc.demo_data()
+preview = autoscale(frame, contrast="minmax")
+print(frame.shape, frame.dtype)
+print(preview.min(), preview.max())
+```
+
+This synthetic green-channel well contains four bright spots. The 64 by 64 image holds 16-bit intensities. The preview scales these to 0 through 255 for display. Measure the original image and use the preview only for inspection. No microscope, login or download is needed.
+
 ## Save a file list after downloading
 
 Install the table support once with `python -m pip install "PyIncucyte[tables]"`. Continue in the Python session where you downloaded the images with `result = incucyte.fetch(options)`.

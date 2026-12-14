@@ -44,7 +44,24 @@ print(files[["well", "site", "frames", "complete"]])
 result.to_csv("downloaded_files.csv")
 ```
 
-Each row describes a written file. Use `path` to open it and `vessel_id`, `well` and `site` to identify it. Check `complete` before counting frames. A failed download may have no files, so also read the error list. Use `result.to_dict()` for the full metadata.""",
+Each row describes a written file. Use `path` to open it and `vessel_id`, `well` and `site` to identify it. Check `complete` before counting frames. A failed download may have no files, so also read the error list. Use `result.to_dict()` for the full metadata.
+
+## Practice with synthetic data
+
+Preview a well in a Python script or a notebook code cell. This example runs offline and leaves your files unchanged.
+
+```python
+import pyincucyte as inc
+from pyincucyte.preview import autoscale
+
+frame = inc.demo_data()
+preview = autoscale(frame, contrast="minmax")
+print(frame.shape, frame.dtype)
+print(preview.min(), preview.max())
+```
+
+This synthetic green-channel well contains four bright spots. The 64 by 64 image holds 16-bit intensities. The preview scales these to 0 through 255 for display. Measure the original image and use the preview only for inspection. No microscope, login or download is needed.
+""",
     },
     "connect-and-discover": {
         "title": "Connect and identify a vessel",
